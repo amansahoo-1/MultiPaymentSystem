@@ -16,7 +16,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Register payment services
 builder.Services.AddScoped<UpiPaymentService>();
 builder.Services.AddScoped<StripePaymentService>();
-builder.Services.AddScoped<PayPalPaymentService>();
+// builder.Services.AddScoped<PayPalPaymentService>();
+builder.Services.AddScoped<RazorpayPaymentService>();
 builder.Services.AddScoped<CashPaymentService>();
 
 // Register the factory (singleton lifetime is fine here)

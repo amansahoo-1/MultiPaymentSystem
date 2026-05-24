@@ -1,0 +1,76 @@
+@model MultiPaymentSystem.Models.PaymentTransaction
+@{
+  ViewData["Title"] = "Secure Checkout";
+}
+
+<style>
+  .rzp-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="container mt-5 text-center">
+  <div class="rzp-card p-5 mt-4 mx-auto" style="max-width: 500px;">
+    <h2 class="fw-bold mb-3">Initializing <span class="text-cyan" style="color:#00e5ff;">Razorpay...</span></h2>
+    <p class="text-secondary mb-4">Please complete your payment in the secure popup window.</p>
+
+    <button id="rzp-button1" class="btn btn-cyan w-100 py-3 rounded-pill fs-5">
+      Pay ₹@Model.Amount.ToString("0.00")
+    </button>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    var options = {
+    "key": "@ViewBag.RazorpayKey",
+    "amount": "@ViewBag.Amount",
+    "currency": "INR",
+    "name": "Enterprise Payment Hub",
+    "description": "Demonstration Transaction",
+    "order_id": "@ViewBag.OrderId",
+    "handler": function (response) {
+    // THIS IS THE CRITICAL LINE
+    // It sends the order ID back to your Success method to update the DB
+    window.location.href = '/Payment/Success?razorpay_order_id=' + response.razorpay_order_id;
+    },
+    "prefill": {
+    "name": "Test User",
+    "email": "test@example.com"
+    },
+    "theme": {
+    "color": "#00e5ff"
+    }
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    document.getElementById('rzp-button1').onclick = function (e) {
+    rzp1.open();
+    e.preventDefault();
+    }
+
+    window.onload = function () {
+    rzp1.open();
+    };
+  </script>
+}

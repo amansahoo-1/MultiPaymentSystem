@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore; // Required for FirstOrDefaultAsync
+using Microsoft.EntityFrameworkCore;
 using MultiPaymentSystem.Data;
 using MultiPaymentSystem.Models;
 using MultiPaymentSystem.Services;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using System;
+using Microsoft.Extensions.Configuration;
 
 namespace MultiPaymentSystem.Controllers
 {
@@ -14,13 +15,16 @@ namespace MultiPaymentSystem.Controllers
   {
     private readonly ApplicationDbContext _db;
     private readonly IPaymentServiceFactory _paymentFactory;
+    private readonly IConfiguration _config;
 
     public PaymentController(
         ApplicationDbContext db,
-        IPaymentServiceFactory paymentFactory)
+        IPaymentServiceFactory paymentFactory,
+        IConfiguration config)
     {
       _db = db;
       _paymentFactory = paymentFactory;
+      _config = config;
     }
 
     [HttpGet]
@@ -38,7 +42,7 @@ namespace MultiPaymentSystem.Controllers
         Amount = amount,
         PaymentMethod = paymentMethod,
         Status = "Pending",
-        Currency = paymentMethod == "UPI" || paymentMethod == "Cash" ? "INR" : "USD"
+        Currency = paymentMethod == "UPI" || paymentMethod == "Cash" || paymentMethod == "RazorPay" ? "INR" : "USD"
       };
 
       _db.Transactions.Add(transaction);
@@ -52,10 +56,10 @@ namespace MultiPaymentSystem.Controllers
       var service = _paymentFactory.GetPaymentService(paymentMethod);
       string redirectUrl = await service.ProcessPaymentAsync(transaction, successUrl, cancelUrl);
 
-      // Save again if service updated GatewayReferenceId
+      // Save again because the service updated GatewayReferenceId
       await _db.SaveChangesAsync();
 
-      // 4. If UPI, redirect to local QR view; otherwise go to gateway
+      // 4. Redirect based on payment method
       if (paymentMethod == "UPI")
       {
         return RedirectToAction("UpiQR", new { upiString = redirectUrl, transactionId = transaction.Id });
@@ -64,21 +68,31 @@ namespace MultiPaymentSystem.Controllers
       return Redirect(redirectUrl);
     }
 
-    // Updated Success method to catch gateway parameters
-    // Updated Success method to catch gateway parameters safely
-    public async Task<IActionResult> Success(string? session_id, string? token, Guid? cash_reference, Guid? transactionId)
+    [HttpGet]
+    public async Task<IActionResult> RazorpayCheckout(Guid transactionId)
     {
-      // Add the '?' here to explicitly allow nulls
+      var transaction = await _db.Transactions.FindAsync(transactionId);
+      if (transaction == null) return NotFound();
+
+      // Pass the required data to the view so JavaScript can launch the modal
+      ViewBag.RazorpayKey = _config["Razorpay:KeyId"];
+      ViewBag.OrderId = transaction.GatewayReferenceId;
+      ViewBag.Amount = transaction.Amount * 100; // In paise
+
+      return View(transaction);
+    }
+
+    public async Task<IActionResult> Success(string? session_id, string? razorpay_order_id, Guid? cash_reference, Guid? transactionId)
+    {
       PaymentTransaction? transaction = null;
 
-      // Look up the transaction based on which gateway returned the user
       if (!string.IsNullOrEmpty(session_id))
       {
         transaction = await _db.Transactions.FirstOrDefaultAsync(t => t.GatewayReferenceId == session_id);
       }
-      else if (!string.IsNullOrEmpty(token))
+      else if (!string.IsNullOrEmpty(razorpay_order_id))
       {
-        transaction = await _db.Transactions.FirstOrDefaultAsync(t => t.GatewayReferenceId == token);
+        transaction = await _db.Transactions.FirstOrDefaultAsync(t => t.GatewayReferenceId == razorpay_order_id);
       }
       else if (cash_reference.HasValue)
       {
@@ -86,7 +100,6 @@ namespace MultiPaymentSystem.Controllers
       }
       else if (transactionId.HasValue)
       {
-        // For UPI manual confirmation
         transaction = await _db.Transactions.FindAsync(transactionId.Value);
       }
 
@@ -99,10 +112,8 @@ namespace MultiPaymentSystem.Controllers
 
       return View();
     }
-    public IActionResult Cancel()
-    {
-      return View();
-    }
+
+    public IActionResult Cancel() => View();
 
     public IActionResult UpiQR(string upiString, Guid transactionId)
     {
