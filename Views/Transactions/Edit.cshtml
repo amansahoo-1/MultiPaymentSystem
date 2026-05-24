@@ -1,0 +1,98 @@
+@model MultiPaymentSystem.Models.PaymentTransaction
+@{
+  ViewData["Title"] = "Edit Transaction";
+}
+
+<style>
+  .edit-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-top: 4px solid #00e5ff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .form-custom {
+    background-color: rgba(2, 6, 23, 0.7);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .form-custom:focus {
+    background-color: rgba(2, 6, 23, 0.9);
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 229, 255, 0.25);
+    color: #ffffff;
+  }
+
+  /* Style the dropdown options for dark mode */
+  .form-custom option {
+    background-color: #020617;
+    color: #fff;
+  }
+
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="edit-card p-4 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-2"
+             style="border-bottom: 1px solid rgba(0, 229, 255, 0.2);">
+          <h3 class="fw-bold mb-0 text-white">Edit <span class="text-cyan" style="color: #00e5ff;">Transaction</span>
+          </h3>
+          <span class="badge"
+                style="background-color: rgba(0, 229, 255, 0.1); color: #00e5ff; border: 1px solid #00e5ff;">
+            @Model.PaymentMethod
+          </span>
+        </div>
+
+        <form asp-action="Edit" asp-controller="Transactions" method="post">
+          <input type="hidden" asp-for="Id" />
+          <!-- Keep these hidden fields so the data isn't lost on save -->
+          @* <input type="hidden" asp-for="CreatedAt" />
+          <input type="hidden" asp-for="Amount" />
+          <input type="hidden" asp-for="Currency" />
+          <input type="hidden" asp-for="PaymentMethod" /> *@
+
+          <div class="form-group mb-4">
+            <label class="form-label text-light">Status</label>
+            <select class="form-select form-custom" asp-for="Status">
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-4">
+            <label asp-for="GatewayReferenceId" class="form-label text-light">Gateway Ref ID</label>
+            <input class="form-control form-custom" asp-for="GatewayReferenceId" placeholder="e.g. pi_12345 or None" />
+            <span asp-validation-for="GatewayReferenceId" class="text-danger small mt-1"></span>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-cyan flex-grow-1 rounded-pill">SAVE CHANGES</button>
+            <a class="btn btn-outline-light rounded-pill px-4" asp-controller="Transactions"
+               asp-action="Index">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

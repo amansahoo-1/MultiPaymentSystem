@@ -1,0 +1,137 @@
+﻿@{
+  ViewData["Title"] = "Privacy & Security Policy";
+}
+
+<style>
+  /* Theme overrides matching the Home Page */
+  body {
+    background-color: #050a15;
+    color: #ffffff;
+  }
+
+  .privacy-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    border-bottom: 2px solid #00e5ff;
+    padding-bottom: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .text-cyan {
+    color: #00e5ff !important;
+  }
+
+  .policy-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-left: 4px solid #00e5ff;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .policy-card:hover {
+    background: rgba(10, 25, 47, 0.9);
+    border-color: rgba(0, 229, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.1);
+  }
+
+  .policy-card h3 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .policy-text {
+    color: #94a3b8;
+    /* Slate-400 for highly readable paragraph text */
+    line-height: 1.7;
+  }
+
+  .policy-list {
+    color: #cbd5e1;
+  }
+
+  .policy-list li {
+    margin-bottom: 0.5rem;
+  }
+</style>
+
+<div class="container py-5 privacy-container">
+  <div class="page-header text-center mt-4">
+    <h1 class="display-4 fw-bold">Privacy & <span class="text-cyan">Security Policy</span></h1>
+    <p class="text-secondary mt-3">Effective Date: @DateTime.UtcNow.ToString("MMMM dd, yyyy")</p>
+  </div>
+
+  <p class="lead text-center mb-5 text-light">
+    This application is designed with enterprise-grade security architecture. We are committed to protecting your data
+    through strict separation of concerns, secure authentication, and trusted third-party integrations.
+  </p>
+
+  <!-- Section 1 -->
+  <div class="policy-card">
+    <h3><span class="text-cyan">01.</span> Data Collection & Storage</h3>
+    <p class="policy-text">
+      To facilitate the payment demonstration, we store minimal transaction data in our secure PostgreSQL database. The
+      data collected includes:
+    </p>
+    <ul class="policy-list">
+      <li><strong>Transaction Metadata:</strong> Amount, currency, selected payment method, and timestamp.</li>
+      <li><strong>Status Tracking:</strong> Transaction progression (Pending, Completed, Failed).</li>
+      <li><strong>Gateway References:</strong> Non-sensitive reference IDs provided by external gateways (e.g., Stripe
+        Session IDs, PayPal Order IDs).</li>
+      </ul>
+      <div class="alert alert-warning mt-3 mb-0"
+           style="background-color: rgba(255, 193, 7, 0.1); border-color: #ffc107; color: #ffc107;">
+        <strong>Critical Security Note:</strong> We <em>never</em> collect, process, or store raw credit card numbers or
+        banking credentials on our servers.
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="policy-card">
+      <h3><span class="text-cyan">02.</span> Third-Party Payment Processors</h3>
+      <p class="policy-text">
+        Our Strategy Pattern architecture routes sensitive payment actions directly to compliant, industry-leading
+        processors. When you initiate a checkout, your payment data is handled entirely by:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Stripe:</strong> Securely processes credit and debit card transactions via Hosted Checkout Sessions.
+        </li>
+        <li><strong>PayPal:</strong> Handles digital wallet transactions and authorizations.</li>
+        <li><strong>UPI Networks:</strong> Processed directly via secure intent links handled by your native banking
+          applications (e.g., GPay, PhonePe).</li>
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="policy-card">
+        <h3><span class="text-cyan">03.</span> Authentication & Cookies</h3>
+        <p class="policy-text">
+          Access to the Executive Dashboard is restricted. We utilize <strong>Cookie-Based Authentication</strong> to manage
+          admin sessions securely.
+        </p>
+        <ul class="policy-list">
+          <li>Passwords are never stored in plain text. We utilize the <strong>BCrypt hashing algorithm</strong> with a
+            secure work factor to protect admin credentials.</li>
+            <li>Authentication cookies are encrypted by the ASP.NET Core framework and are configured to expire automatically
+              after a set duration of inactivity.</li>
+            </ul>
+          </div>
+
+          <div class="text-center mt-5">
+            <p class="text-secondary small">
+              This page serves as a technical demonstration of security and privacy policies within the Multi-Payment System
+              project.
+            </p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-info mt-2"
+               style="border-color: #00e5ff; color: #00e5ff;">Return to Home</a>
+          </div>
+        </div>

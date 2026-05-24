@@ -1,0 +1,77 @@
+@{
+  ViewData["Title"] = "Scan to Pay";
+  var upiString = ViewBag.UpiString as string;
+  var transactionId = ViewBag.TransactionId?.ToString();
+}
+
+<style>
+  .qr-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .intent-box {
+    background: rgba(2, 6, 23, 0.8);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    color: #cbd5e1;
+    font-family: monospace;
+  }
+
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="container mt-5 text-center">
+  <h2 class="fw-bold">Scan with <span class="text-cyan" style="color: #00e5ff;">UPI App</span></h2>
+  <p class="text-secondary">Transaction ID: @transactionId</p>
+
+  <div class="qr-card p-4 mt-4 mx-auto" style="max-width: 420px;">
+
+    <!-- White padded background to ensure camera contrast -->
+    <div class="bg-white p-3 rounded d-inline-block mb-3 shadow-sm">
+      <!-- This empty div is where the JavaScript will draw the QR code -->
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="intent-box p-3 rounded mb-4" style="font-size: 0.8rem; word-wrap: break-word;">
+      <strong class="text-cyan" style="color:#00e5ff;">Raw Intent String:</strong><br />
+      <span class="mt-1 d-block opacity-75">@upiString</span>
+    </div>
+
+    <p class="mb-3 text-secondary small">Open GPay, PhonePe, or Paytm and scan the code above.</p>
+
+    <a asp-controller="Payment" asp-action="Success" asp-route-transactionId="@transactionId"
+       class="btn btn-cyan w-100 rounded-pill py-2">I HAVE PAID</a>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    var upiString = '@Html.Raw(upiString)';
+
+    new QRCode(document.getElementById("qrcode"), {
+    text: upiString,
+    width: 220,
+    height: 220,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+    });
+    });
+  </script>
+}

@@ -1,0 +1,80 @@
+@model MultiPaymentSystem.Models.PaymentTransaction
+@{
+  ViewData["Title"] = "Delete Transaction";
+}
+
+<style>
+  .delete-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(255, 77, 79, 0.3);
+    border-top: 4px solid #ff4d4f;
+    /* Danger red top border */
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .data-row {
+    background: rgba(2, 6, 23, 0.5);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-danger-custom {
+    background-color: #ff4d4f;
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-danger-custom:hover {
+    background-color: #ff7875;
+    transform: translateY(-2px);
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <div class="delete-card p-4 mt-3 text-center">
+        <i class="bi bi-exclamation-triangle-fill mb-3 d-block"
+           style="font-size: 3rem; color: #ff4d4f; text-shadow: 0 0 15px rgba(255,77,79,0.5);">⚠</i>
+
+        <h3 class="fw-bold text-white mb-2">Delete Transaction?</h3>
+        <p class="text-secondary mb-4">This action cannot be undone. The record will be permanently removed from the
+          database.</p>
+
+          <div class="data-row text-start text-light shadow-sm">
+            <dl class="row mb-0">
+              <dt class="col-sm-4 text-secondary fw-normal">Amount</dt>
+              <dd class="col-sm-8 fw-bold">@Model.Amount.ToString("0.00") @Model.Currency</dd>
+
+              <dt class="col-sm-4 text-secondary fw-normal">Method</dt>
+              <dd class="col-sm-8">@Model.PaymentMethod</dd>
+
+              <dt class="col-sm-4 text-secondary fw-normal">Status</dt>
+              <dd class="col-sm-8">
+                <span style="color: @(Model.Status == "Completed" ? "#10b981" : "#f59e0b");">
+                  @Model.Status
+                </span>
+              </dd>
+            </dl>
+          </div>
+
+          <form asp-action="Delete" asp-controller="Transactions" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-danger-custom flex-grow-1 rounded-pill py-2">YES, DELETE</button>
+              <a class="btn btn-outline-light rounded-pill px-4 py-2" asp-controller="Transactions"
+                 asp-action="Index">Cancel</a>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>

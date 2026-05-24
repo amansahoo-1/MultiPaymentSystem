@@ -1,0 +1,64 @@
+@{
+  ViewData["Title"] = "Payment Canceled";
+}
+
+<style>
+  .status-card {
+    background: rgba(10, 25, 47, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    padding: 3rem 2rem;
+  }
+
+  .cancel-border {
+    border: 1px solid rgba(255, 77, 79, 0.3);
+    border-top: 4px solid #ff4d4f;
+    /* Red accent for cancellation */
+  }
+
+  .status-icon-cancel {
+    font-size: 4.5rem;
+    color: #ff4d4f;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 25px rgba(255, 77, 79, 0.5);
+    line-height: 1;
+  }
+
+  .btn-outline-cyan {
+    color: #00e5ff;
+    border: 2px solid #00e5ff;
+    font-weight: 700;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-cyan:hover {
+    background-color: #00e5ff;
+    color: #000;
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6 text-center">
+
+      <div class="status-card cancel-border mt-4">
+        <div class="status-icon-cancel">
+          <i class="bi bi-x-circle-fill">☒</i>
+        </div>
+
+        <h2 class="fw-bold text-white mb-3">Payment <span style="color: #ff4d4f;">Canceled</span></h2>
+
+        <p class="text-secondary mb-4 fs-5">
+          You canceled the transaction. Your account has not been charged.
+        </p>
+
+        <a asp-controller="Transactions" asp-action="Index" class="btn btn-outline-cyan rounded-pill px-5 py-2">
+          RETURN TO DASHBOARD
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>

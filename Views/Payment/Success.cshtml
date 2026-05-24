@@ -1,0 +1,65 @@
+@{
+  ViewData["Title"] = "Payment Successful";
+}
+
+<style>
+  .status-card {
+    background: rgba(10, 25, 47, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    padding: 3rem 2rem;
+  }
+
+  .success-border {
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-top: 4px solid #00e5ff;
+  }
+
+  .status-icon-success {
+    font-size: 4.5rem;
+    color: #00e5ff;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+    line-height: 1;
+  }
+
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+  }
+</style>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6 text-center">
+
+      <div class="status-card success-border mt-4">
+        <div class="status-icon-success">
+          <i class="bi bi-check-circle-fill">☑</i>
+        </div>
+
+        <h2 class="fw-bold text-white mb-3">Payment <span class="text-cyan" style="color: #00e5ff;">Received!</span>
+        </h2>
+
+        <p class="text-secondary mb-4 fs-5">
+          Your transaction has been securely processed and saved to the database.
+        </p>
+
+        <a asp-controller="Transactions" asp-action="Index" class="btn btn-cyan rounded-pill px-5 py-2">
+          RETURN TO DASHBOARD
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>

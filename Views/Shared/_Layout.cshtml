@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] - MultiPaymentSystem</title>
+  <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/MultiPaymentSystem.styles.css" asp-append-version="true" />
+
+  <style>
+      /* Global Dark Theme Overrides */
+      body {
+        background-color: #050a15;
+        color: #ffffff;
+      }
+
+      /* Navbar Styling */
+      .navbar-custom {
+        background-color: #020617 !important;
+        border-bottom: 1px solid rgba(0, 229, 255, 0.2) !important;
+      }
+
+      .navbar-brand {
+        color: #00e5ff !important;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .nav-link {
+        color: #cbd5e1 !important;
+        /* Soft gray for resting state */
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #00e5ff !important;
+        /* Cyan on hover */
+      }
+
+      .navbar-toggler {
+        border-color: rgba(0, 229, 255, 0.5) !important;
+      }
+
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 229, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+      }
+
+      /* Auth Buttons */
+      .nav-auth-btn {
+        border: 1px solid #00e5ff;
+        border-radius: 20px;
+        padding: 0.3rem 1rem !important;
+        margin-left: 0.5rem;
+      }
+
+      .nav-auth-btn:hover {
+        background-color: rgba(0, 229, 255, 0.1);
+      }
+
+      .nav-link.text-danger {
+        color: #ff4d4f !important;
+      }
+
+      .nav-link.text-danger:hover {
+        color: #ff7875 !important;
+      }
+
+      /* Footer Styling */
+      .footer-custom {
+        background-color: #020617 !important;
+        border-top: 1px solid rgba(0, 229, 255, 0.2) !important;
+      }
+
+      .footer-custom p,
+      .footer-custom span {
+        color: #64748b !important;
+      }
+
+      .footer-custom a {
+        color: #00e5ff !important;
+        text-decoration: none;
+        transition: opacity 0.3s ease;
+      }
+
+      .footer-custom a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+  </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <header>
+    <!-- Replaced bg-white and navbar-light with custom dark classes -->
+    <nav class="navbar navbar-expand-sm navbar-custom box-shadow mb-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MultiPaymentSystem</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+          <ul class="navbar-nav flex-grow-1">
+            <li class="nav-item">
+              <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" asp-controller="Transactions" asp-action="Index">Admin Dashboard</a>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav align-items-center">
+            @if (User.Identity is not null && User.Identity.IsAuthenticated)
+            {
+              <li class="nav-item">
+                <span class="nav-link fw-bold" style="color: #e2e8f0 !important;">
+                  Hi, @User.Identity.Name!
+                </span>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-danger nav-auth-btn ms-3" style="border-color: #ff4d4f;" asp-controller="Account"
+                   asp-action="Logout">Logout</a>
+              </li>
+            }
+            else
+            {
+              <li class="nav-item">
+                <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+              </li>
+              <li class="nav-item mt-2 mt-sm-0">
+                <a class="nav-link nav-auth-btn" asp-controller="Account" asp-action="Signup">Sign Up</a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container flex-grow-1 pb-3">
+    <main role="main">
+      @RenderBody()
+    </main>
+  </div>
+
+  <!-- Replaced bg-light with footer-custom -->
+  <footer class="footer mt-auto py-4 footer-custom text-center text-sm-start">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-3">
+        <div>
+          <span class="text-muted">&copy; 2026 - MultiPaymentSystem</span>
+          <span class="mx-2 d-none d-sm-inline">|</span>
+          <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+        </div>
+        <div class="mt-2 mt-sm-0">
+          <span style="font-size: 0.85rem;">Secured by BCrypt & Cookie Auth</span>
+        </div>
+      </div>
+
+      <p class="mb-1 small">
+        MultiPaymentSystem supports a wide range of payment methods including Cash‑on‑Delivery (COD),
+        Stripe, UPI, and PayPal, enabling flexible checkout options for your users.
+      </p>
+      <p class="mb-0 small">
+        The system also includes a secure Admin Dashboard for managing transactions,
+        updating statuses, and monitoring payment activity with ease.
+      </p>
+    </div>
+  </footer>
+
+  <script src="~/lib/jquery/dist/jquery.min.js"></script>
+  <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+﻿@{
+  ViewData["Title"] = "Payment Hub";
+}
+
+<style>
+  /* Theme overrides for the Home Page */
+  body {
+    background-color: #050a15;
+    /* Deep dark blue/black base */
+    color: #ffffff;
+  }
+
+  .hero-section {
+    background: linear-gradient(135deg, #020617 0%, #0a192f 100%);
+    border-bottom: 3px solid #00e5ff;
+    padding: 5rem 2rem;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-cyan {
+    color: #00e5ff !important;
+  }
+
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 229, 255, 0.4);
+  }
+
+  .feature-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    border-color: #00e5ff;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.15);
+    background: rgba(10, 25, 47, 0.9);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    color: #00e5ff;
+    margin-bottom: 1rem;
+  }
+
+  .gateway-link {
+    text-decoration: none;
+    display: block;
+    height: 100%;
+  }
+</style>
+
+<div class="hero-section text-center mb-5">
+  <h1 class="display-3 fw-bold mb-3">Enterprise <span class="text-cyan">Payment Hub</span></h1>
+  <p class="lead text-light mb-4 mx-auto" style="max-width: 700px;">
+    A unified command center demonstrating secure, multi-gateway transaction processing and real-time data management.
+  </p>
+
+  <div class="mt-5">
+    <!-- This button routes directly to our secure Checkout Action -->
+    <a asp-controller="Payment" asp-action="Checkout" class="btn btn-cyan btn-lg px-5 py-3 rounded-pill">
+      LAUNCH CHECKOUT DEMO
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Main Features -->
+  <div class="row text-center g-4 mt-2">
+    <div class="col-md-4">
+      <div class="feature-card p-4 h-100 shadow-sm">
+        <div class="feature-icon">💳</div>
+        <h4 class="text-white mb-3">Multi-Gateway Routing</h4>
+        <p class="text-secondary">
+          Dynamically route payments through Stripe for cards, PayPal for digital wallets, and UPI for direct bank
+          transfers via the Strategy Pattern.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="feature-card p-4 h-100 shadow-sm">
+        <div class="feature-icon">📊</div>
+        <h4 class="text-white mb-3">Executive Dashboard</h4>
+        <p class="text-secondary">
+          Monitor revenue and perform full CRUD operations on transaction data backed by a robust PostgreSQL database.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="feature-card p-4 h-100 shadow-sm">
+        <div class="feature-icon">🔒</div>
+        <h4 class="text-white mb-3">Secure Authentication</h4>
+        <p class="text-secondary">
+          Role-based access control using encrypted cookies and BCrypt password hashing to protect sensitive financial
+          data.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <hr class="my-5" style="border-color: rgba(0, 229, 255, 0.2);" />
+
+  <!-- Gateways Section -->
+  <div class="text-center mb-4">
+    <h3 class="fw-bold">Supported <span class="text-cyan">Gateways</span></h3>
+    <p class="text-secondary">Explore the documentation for the integrated payment providers.</p>
+  </div>
+
+  <div class="row text-center g-4">
+    <div class="col-md-4">
+      <a href="https://stripe.com/docs" target="_blank" class="gateway-link">
+        <div class="feature-card p-4 h-100 shadow-sm d-flex flex-column justify-content-center">
+          <h4 class="text-white mb-2">Stripe API</h4>
+          <p class="text-secondary small mb-0">Learn about Stripe's Checkout Sessions and Webhook infrastructure.</p>
+          <span class="text-cyan small mt-3 fw-bold">Read Docs &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="https://developer.paypal.com/docs/api/orders/v2/" target="_blank" class="gateway-link">
+        <div class="feature-card p-4 h-100 shadow-sm d-flex flex-column justify-content-center">
+          <h4 class="text-white mb-2">PayPal REST API</h4>
+          <p class="text-secondary small mb-0">Discover how the Orders API handles digital wallet authorizations.</p>
+          <span class="text-cyan small mt-3 fw-bold">Read Docs &rarr;</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-md-4">
+      <a href="https://www.npci.org.in/what-we-do/upi/product-overview" target="_blank" class="gateway-link">
+        <div class="feature-card p-4 h-100 shadow-sm d-flex flex-column justify-content-center">
+          <h4 class="text-white mb-2">NPCI UPI</h4>
+          <p class="text-secondary small mb-0">Understand the underlying architecture of the Unified Payments Interface.
+          </p>
+          <span class="text-cyan small mt-3 fw-bold">Read Docs &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>

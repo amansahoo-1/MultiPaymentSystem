@@ -1,0 +1,238 @@
+@model IEnumerable<MultiPaymentSystem.Models.PaymentTransaction>
+@{
+  ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+  /* Dashboard Theme Overrides */
+  .dashboard-card {
+    background: rgba(10, 25, 47, 0.6);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Card Accents */
+  .border-success-glow {
+    border-bottom: 3px solid #10b981;
+  }
+
+  .border-cyan-glow {
+    border-bottom: 3px solid #00e5ff;
+  }
+
+  .border-warning-glow {
+    border-bottom: 3px solid #f59e0b;
+  }
+
+  .text-cyan {
+    color: #00e5ff !important;
+  }
+
+  .text-success-custom {
+    color: #10b981 !important;
+  }
+
+  .text-warning-custom {
+    color: #f59e0b !important;
+  }
+
+  /* Custom Table Styling */
+  .table-custom {
+    color: #cbd5e1;
+    background-color: rgba(10, 25, 47, 0.4);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, 0.1);
+  }
+
+  .table-custom thead th {
+    background-color: rgba(2, 6, 23, 0.9);
+    color: #ffffff;
+    border-bottom: 2px solid rgba(0, 229, 255, 0.2);
+    padding: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .table-custom tbody td {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    vertical-align: middle;
+  }
+
+  .table-custom tbody tr:hover td {
+    background-color: rgba(0, 229, 255, 0.05);
+    color: #ffffff;
+  }
+
+  /* Buttons & Badges */
+  .btn-cyan {
+    background-color: #00e5ff;
+    color: #000;
+    font-weight: 700;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-cyan:hover {
+    background-color: #00b8cc;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+  }
+
+  .btn-outline-cyan {
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+    background: transparent;
+  }
+
+  .btn-outline-cyan:hover {
+    background-color: #00e5ff;
+    color: #000;
+  }
+
+  .badge-soft-success {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid #10b981;
+  }
+
+  .badge-soft-warning {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    border: 1px solid #f59e0b;
+  }
+
+  .badge-soft-secondary {
+    background-color: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+    border: 1px solid #94a3b8;
+  }
+</style>
+
+<div class="container mt-5 pb-5">
+
+  <!-- Admin Command Center + Demo Launch Button -->
+  <div class="d-flex justify-content-between align-items-center mb-4 pb-3"
+       style="border-bottom: 1px solid rgba(0, 229, 255, 0.2);">
+    <h2 class="mb-0 fw-bold">Admin <span class="text-cyan">Command Center</span></h2>
+    <a class="btn btn-cyan rounded-pill px-4" asp-controller="Payment" asp-action="Checkout">
+      + RUN CHECKOUT DEMO
+    </a>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="row mb-5 g-4">
+    <!-- Revenue Card -->
+    <div class="col-md-4">
+      <div class="dashboard-card border-success-glow p-4 h-100 text-center">
+        <h5 class="text-secondary mb-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Completed
+          Revenue</h5>
+          <h2 class="text-success-custom fw-bold mb-0">
+            $@(ViewBag.TotalRevenue?.ToString("0.00") ?? "0.00")
+          </h2>
+        </div>
+      </div>
+
+      <!-- Total Transactions Card -->
+      <div class="col-md-4">
+        <div class="dashboard-card border-cyan-glow p-4 h-100 text-center">
+          <h5 class="text-secondary mb-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Total
+            Transactions</h5>
+            <h2 class="text-cyan fw-bold mb-0">@ViewBag.TotalTransactions</h2>
+          </div>
+        </div>
+
+        <!-- Pending Action Card -->
+        <div class="col-md-4">
+          <div class="dashboard-card border-warning-glow p-4 h-100 text-center">
+            <h5 class="text-secondary mb-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Pending Action
+            </h5>
+            <h2 class="text-warning-custom fw-bold mb-0">@ViewBag.PendingCount</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-responsive shadow-lg rounded">
+        <table class="table table-custom mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Gateway Ref</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var item in Model)
+            {
+              <tr>
+                <td class="text-light">@item.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</td>
+
+                <td>
+                  <span class="text-secondary">
+                    @if (item.PaymentMethod == "Stripe")
+                    {
+                      <i class="bi bi-credit-card me-1"></i>
+                    }
+                    @if (item.PaymentMethod == "PayPal")
+                    {
+                      <i class="bi bi-paypal me-1"></i>
+                    }
+                    @item.PaymentMethod
+                  </span>
+                </td>
+
+                <td class="text-light fw-bold">@item.Amount.ToString("0.00") @item.Currency</td>
+
+                <td>
+                  @if (item.Status == "Completed")
+                  {
+                    <span class="badge badge-soft-success px-2 py-1">@item.Status</span>
+                  }
+                  else if (item.Status == "Pending")
+                  {
+                    <span class="badge badge-soft-warning px-2 py-1">@item.Status</span>
+                  }
+                  else
+                  {
+                    <span class="badge badge-soft-secondary px-2 py-1">@item.Status</span>
+                  }
+                </td>
+
+                <td class="small" style="font-family: monospace; color: #64748b;">
+                  @(string.IsNullOrEmpty(item.GatewayReferenceId) ? "N/A" : item.GatewayReferenceId)
+                </td>
+
+                <td class="text-end">
+                  <a asp-controller="Transactions" asp-action="Edit" asp-route-id="@item.Id"
+                     class="btn btn-sm btn-outline-cyan me-1">Edit</a>
+                  <a asp-controller="Transactions" asp-action="Delete" asp-route-id="@item.Id"
+                     class="btn btn-sm btn-outline-danger">Del</a>
+                </td>
+              </tr>
+            }
+            @if (!Model.Any())
+            {
+              <tr>
+                <td colspan="6" class="text-center py-4 text-secondary">
+                  No transactions found. Click "Run Checkout Demo" to create one.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
